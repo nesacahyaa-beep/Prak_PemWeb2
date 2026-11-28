@@ -4,41 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Mahasiswa;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
-class MahasiswaWebController extends Controller
+class MahasiswaController extends Controller
 {
-    // 1. Menampilkan daftar seluruh mahasiswa (dengan Pagination & Eager Loading)
     public function index()
     {
-        DB::listen(function ($kueri) {
-            logger($kueri->sql);
-        });
-
-        $daftarMahasiswa = Mahasiswa::with('programStudi')->paginate(10);
-
+        $daftarMahasiswa = Mahasiswa::paginate(10);
         return view('mahasiswa.index', compact('daftarMahasiswa'));
     }
 
-    // 2. Menampilkan detail mahasiswa beserta relasi matakuliah dan nilai pivot-nya
     public function show($id)
     {
-        $mahasiswa = Mahasiswa::with(['programStudi', 'matakuliah'])->findOrFail($id);
-
+        $mahasiswa = Mahasiswa::findOrFail($id);
         return view('mahasiswa.show', compact('mahasiswa'));
-    }
-
-    // 3. Menampilkan Top 10 Mahasiswa IPK Tertinggi Prodi Teknik Komputer
-    public function topTk()
-    {
-        $daftarMahasiswa = Mahasiswa::with('programStudi')
-            ->whereHas('programStudi', function ($query) {
-                $query->where('nama', 'Teknik Komputer');
-            })
-            ->orderBy('ipk', 'desc')
-            ->take(10)
-            ->get();
-
-        return view('mahasiswa.index', compact('daftarMahasiswa'));
     }
 }

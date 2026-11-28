@@ -2,24 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Matakuliah extends Model
 {
-    protected $table = 'matakuliahs';
+    use HasFactory;
 
     protected $fillable = [
         'kode',
         'nama',
         'sks',
-        'semester',
+        'semester', // Tambahkan baris ini
     ];
-
-    public function mahasiswa(): BelongsToMany
-    {
-        return $this->belongsToMany(Mahasiswa::class)
-                    ->withPivot('nilai')
-                    ->withTimestamps();
-    }
 }

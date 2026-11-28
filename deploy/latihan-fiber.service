@@ -1,0 +1,16 @@
+[Unit]
+Description=Go Fiber REST API Service
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/latihan-fiber-api
+ExecStart=/var/www/latihan-fiber-api/bin/api
+Restart=always
+RestartSec=5
+EnvironmentFile=/var/www/latihan-fiber-api/.env
+
+[Install]
+WantedBy=multi-user.target

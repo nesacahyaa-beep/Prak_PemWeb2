@@ -11,8 +11,6 @@ class Mahasiswa extends Model
 {
     use HasFactory;
 
-    protected $table = 'mahasiswas';
-
     protected $fillable = [
         'program_studi_id',
         'nim',
@@ -20,17 +18,7 @@ class Mahasiswa extends Model
         'email',
         'angkatan',
         'ipk',
-        'aktif',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'angkatan' => 'integer',
-            'ipk' => 'decimal:2',
-            'aktif' => 'boolean',
-        ];
-    }
 
     public function programStudi(): BelongsTo
     {
@@ -39,8 +27,6 @@ class Mahasiswa extends Model
 
     public function matakuliah(): BelongsToMany
     {
-        return $this->belongsToMany(Matakuliah::class)
-                    ->withPivot('nilai')
-                    ->withTimestamps();
+        return $this->belongsToMany(Matakuliah::class);
     }
 }
